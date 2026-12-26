@@ -28,12 +28,12 @@ import { filter, tap } from "rxjs";
 	styleUrl: "./cart.page.css",
 })
 export class CartPage {
+	private _router = inject(Router);
+	private viewportScroller = inject(ViewportScroller);
+
 	cart = inject(CartStore);
 
-	constructor(
-		private _router: Router,
-		private viewportScroller: ViewportScroller,
-	) {
+	constructor() {
 		this._router.events.pipe(
 			filter((ev) => ev instanceof NavigationEnd),
 			tap(() => this.viewportScroller.scrollToPosition([0, 0])),

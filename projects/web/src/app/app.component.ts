@@ -75,7 +75,9 @@ export class AppComponent {
 		{ initialValue: true },
 	);
 
-	constructor(meta: Meta) {
+	constructor() {
+		const meta = inject(Meta);
+
 		meta.addTags([
 			{ name: "author", content: "Juliet Morgan", id: "author" },
 			{
