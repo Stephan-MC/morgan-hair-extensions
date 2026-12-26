@@ -40,6 +40,14 @@ export const routes: Routes = [
 			),
 	},
 	{
+		path: "refund-policy",
+		title: "Refund Policy | Morgan Hair Extensions",
+		loadComponent: () =>
+			import("./refund-policy/refund-policy.page").then(
+				(m) => m.RefundPolicyPage,
+			),
+	},
+	{
 		path: "checkout",
 		loadComponent: () =>
 			import("./checkout/checkout.page").then((m) => m.CheckoutPage),
