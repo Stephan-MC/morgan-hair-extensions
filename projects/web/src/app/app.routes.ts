@@ -24,6 +24,22 @@ export const routes: Routes = [
 		loadComponent: () => import("./about/about.page").then((m) => m.AboutPage),
 	},
 	{
+		path: "privacy-policy",
+		title: "Privacy Policy | Morgan Hair Extensions",
+		loadComponent: () =>
+			import("./privacy-policy/privacy-policy.page").then(
+				(m) => m.PrivacyPolicyPage,
+			),
+	},
+	{
+		path: "terms-and-conditions",
+		title: "Terms and Conditions | Morgan Hair Extensions",
+		loadComponent: () =>
+			import("./terms-and-conditions/terms-and-conditions.page").then(
+				(m) => m.TermsAndConditionsPage,
+			),
+	},
+	{
 		path: "checkout",
 		loadComponent: () =>
 			import("./checkout/checkout.page").then((m) => m.CheckoutPage),
