@@ -7,6 +7,7 @@ import {
 	output,
 	Renderer2,
 	viewChild,
+	inject,
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR, SelectControlValueAccessor } from "@angular/forms";
 
@@ -47,7 +48,10 @@ export class SelectComponent extends SelectControlValueAccessor {
 	selected = linkedSignal(() => this._selected() ?? this.options().at(0));
 	change = output<any>();
 
-	constructor(renderer: Renderer2, elementRef: ElementRef<HTMLElement>) {
+	constructor() {
+		const renderer = inject(Renderer2);
+		const elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+
 		super(renderer, elementRef);
 	}
 
